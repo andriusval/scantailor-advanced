@@ -12,7 +12,8 @@ set(sources
     TestSelectContentApply.cpp
     TestSmartFilenameOrdering.cpp
     TestStageSequence.cpp
-    TestUnits.cpp)
+    TestUnits.cpp
+    TestWorkerThreadPool.cpp)
 
 add_executable(core_tests ${sources})
 target_link_libraries(
