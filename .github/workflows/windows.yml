@@ -135,6 +135,9 @@ jobs:
           Get-ChildItem pkg\platforms | Select-Object Name
           & pkg\scantailor-cli.exe --help
           if ($LASTEXITCODE -ne 0) { throw "help exit code $LASTEXITCODE" }
+          # A bad option must give exit status 2 and no message box, which would block this step until the time limit.
+          & pkg\scantailor-cli.exe --no-such-option
+          if ($LASTEXITCODE -ne 2) { throw "bad option exit code $LASTEXITCODE" }
           Add-Type -AssemblyName System.Drawing
           New-Item -ItemType Directory -Force -Path smoke | Out-Null
           foreach ($n in 1..3) {
